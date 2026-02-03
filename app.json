@@ -13,17 +13,36 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourname.simpledoapp",
+      "infoPlist": {
+        "NSCalendarsUsageDescription": "我们需要访问日历以同步您的待办提醒。"
+      }
     },
     "android": {
+      "package": "com.yourname.simpledoapp",
+      "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "READ_CALENDAR",
+        "WRITE_CALENDAR"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "我们需要访问日历以同步您的待办提醒。"
+        }
+      ],
+      "@react-native-community/datetimepicker"
+    ]
   }
 }
